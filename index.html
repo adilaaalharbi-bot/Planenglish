@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Plan — A1 · A2 · B1</title>
+  <meta name="description" content="خطة إنجليزية تلقائية يوميًا بثلاثة مستويات A1/A2/B1 — كلمات، قواعد، تمارين، محادثة، قراءة، واستماع.">
+  <style>
+    /* ========== Theme: Comfortable Gray–Violet–Blue ========== */
+    :root{
+      --bg:#0f1120;           /* deep gray-blue */
+      --panel:#14162a;        /* panel base */
+      --panel-2:#191c32;      /* slightly lighter for layering */
+      --ink:#e6e7ef;          /* text */
+      --muted:#a6a7b4;        /* muted text */
+      --primary:#8b8cf3;      /* soft violet */
+      --accent:#66a3ff;       /* soft blue */
+      --line:#232643;         /* borders */
+      --ok:#22c55e;
+      --bad:#ef4444;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f5f7fb; --panel:#ffffff; --panel-2:#f0f3ff;
+        --ink:#1e2130; --muted:#667085; --primary:#6f72f5; --accent:#3b82f6; --line:#e5e7f2;
+      }
+    }
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0f1120 0%, #14162a 40%, #191c32 100%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial}
+    .wrap{max-width:1024px;margin:0 auto;padding:22px}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#a0a1ff,#79a6ff);display:grid;place-items:center;color:#0b1020;font-weight:800}
+    h1{margin:0;font-size:1.5rem}
+    .muted{color:var(--muted)}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 12px;border-radius:10px;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),var(--accent));border:none;color:#0f1326}
+    .btn.ghost{background:var(--panel-2)}
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .card{grid-column:span 12;background:linear-gradient(180deg,var(--panel) 0%, var(--panel-2) 100%);border:1px solid var(--line);border-radius:14px;padding:16px}
+    @media(min-width:760px){.card.half{grid-column:span 6}.card.two{grid-column:span 8}.card.third{grid-column:span 4}}
+    h2{color:var(--primary);margin:6px 0 10px}
+    h3{color:var(--accent);margin:6px 0 8px}
+    .list{display:grid;gap:8px}
+    .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:8px 0}
+    .row:last-child{border-bottom:none}
+    .en{direction:ltr;text-align:left}
+    .tag{background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--muted);font-size:.85rem}
+    input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+    .ok{color:var(--ok)} .bad{color:var(--bad)}
+    footer{margin-top:16px;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">EN</div>
+        <div>
+          <h1>الخطة اليومية التلقائية — English Plan</h1>
+          <div class="muted">A1 → A2 → B1 • ألوان مريحة: تدرّج رمادي/بنفسجي/أزرق • تعمل على الجوال وGitHub Pages</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" onclick="setLevel('A1')">A1</button>
+        <button class="btn primary" onclick="setLevel('A2')">A2</button>
+        <button class="btn primary" onclick="setLevel('B1')">B1</button>
+        <button class="btn ghost" onclick="goToday()">اليوم</button>
+        <button class="btn ghost" onclick="goPrev()">أمس</button>
+        <button class="btn ghost" onclick="goNext()">غدًا</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>📅 التاريخ</h2>
+      <div class="list">
+        <div class="row"><div>اليوم: <span id="dateStr"></span></div><div class="tag">المستوى: <span id="levelStr"></span></div><div class="tag">Seed: <span id="seedStr"></span></div></div>
+      </div>
+    </section>
+
+    <section class="card two">
+      <h2>🧠 مفردات اليوم (10 كلمات)</h2>
+      <div id="vocab" class="list"></div>
+    </section>
+
+    <section class="card third">
+      <h2>⚙️ القواعد</h2>
+      <div id="grammar" class="list"></div>
+    </section>
+
+    <section class="card two">
+      <h2>📝 تمارين سريعة</h2>
+      <div id="quiz" class="list"></div>
+    </section>
+
+    <section class="card third">
+      <h2>🗣️ محادثة</h2>
+      <div id="speaking" class="list"></div>
+    </section>
+
+    <section class="card half">
+      <h2>📖 قراءة قصيرة</h2>
+      <div id="reading" class="list"></div>
+    </section>
+
+    <section class="card half">
+      <h2>👂 استماع</h2>
+      <div id="listening" class="list"></div>
+    </section>
+
+    <footer>© 2025 — English Plan Levels. Made for Adil.</footer>
+  </div>
+
+<script>
+function mulberry32(a){return function(){var t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
+function seededPick(rand, arr, n){const out=[];const used=new Set();while(out.length<n&&used.size<arr.length){const i=Math.floor(rand()*arr.length);if(!used.has(i)){used.add(i);out.push(arr[i]);}}return out;}
+function fmtDate(d){return d.toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});}
+function seedFromDate(d){return parseInt(`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`);}
+
+const BANK={
+  A1:{
+    vocab:[
+      ["one","واحد"],["two","اثنان"],["three","ثلاثة"],["red","أحمر"],["blue","أزرق"],["green","أخضر"],
+      ["rice","أرز"],["bread","خبز"],["milk","حليب"],["apple","تفاح"],["door","باب"],["window","نافذة"],
+      ["kitchen","مطبخ"],["bedroom","غرفة نوم"],["teacher","معلّم"],["doctor","طبيب"],["student","طالب"],
+      ["school","مدرسة"],["market","سوق"],["bus","حافلة"],["cheap","رخيص"],["expensive","غالي"]
+    ],
+    grammar:[
+      "Present Simple vs Continuous: I work / I am working.",
+      "he/she/it + (s): She works.",
+      "am/is/are + verb-ing."
+    ],
+    speaking:[
+      "عرّف نفسك: الاسم، العمر، المدينة، وظيفة/دراسة، هواية.",
+      "صف غرفتك بثلاثة أشياء وألوانها."
+    ],
+    reading:[
+      {t:"My Morning",p:"I wake up at seven. I drink tea. I go to work at eight. In the evening, I study English."},
+      {t:"At the Store",p:"I buy rice and bread. I pay by card. The price is good."}
+    ],
+    listening:[
+      ["Daily routine (beginners)","https://www.youtube.com/results?search_query=daily+routine+english+beginner"],
+      ["Colors & numbers","https://www.youtube.com/results?search_query=learn+english+colors+numbers+beginner"]
+    ]
+  },
+  A2:{
+    vocab:[
+      ["eleven","أحد عشر"],["twelve","اثنا عشر"],["hundred","مئة"],["purple","أرجواني"],["yellow","أصفر"],
+      ["fish","سمك"],["chicken","دجاج"],["living room","غرفة جلوس"],["engineer","مهندس"],["driver","سائق"],
+      ["airport","مطار"],["discount","خصم"],["receipt","فاتورة"],["traveling","السفر"],["camping","التخييم"],
+      ["swimming","السباحة"],["photography","التصوير"],["cashier","أمين صندوق"],["office","مكتب"],["park","حديقة"]
+    ],
+    grammar:[
+      "Past Simple: regular (played) vs irregular (went).",
+      "Did you …? / I did not …",
+      "Future: will + base verb."
+    ],
+    speaking:[
+      "تحدّث عن يومك أمس (3–5 جُمل بالماضي).",
+      "خطتك للأسبوع القادم باستخدام will."
+    ],
+    reading:[
+      {t:"Yesterday",p:"I went to the park and met my friend. We played football and had juice."},
+      {t:"Next Week",p:"I will start a new course. I will study for two hours every day."}
+    ],
+    listening:[
+      ["Past tense for beginners","https://www.youtube.com/results?search_query=past+tense+english+beginner"],
+      ["Future with will","https://www.youtube.com/results?search_query=future+will+english"]
+    ]
+  },
+  B1:{
+    vocab:[
+      ["improve","يُحسّن"],["challenge","تحدٍ"],["progress","تقدّم"],["schedule","جدول"],["efficient","فعّال"],
+      ["compare","يقارن"],["prefer","يُفضّل"],["experience","خبرة"],["opinion","رأي"],["solution","حلّ"],
+      ["environment","بيئة"],["community","مجتمع"],["healthy","صحي"],["habit","عادة"],["ability","قدرة"],
+      ["confident","واثق"],["decision","قرار"],["event","حدث"],["prepare","يستعد"],["suggest","يقترح"]
+    ],
+    grammar:[
+      "Present Perfect: have/has + past participle (I have finished).",
+      "Comparatives & Superlatives: bigger / the biggest.",
+      "Modals for advice: should / could / might."
+    ],
+    speaking:[
+      "اقنع صديقًا بتبنّي عادة صحية مستخدمًا should/ because.",
+      "صف إنجازًا حدث مؤخرًا باستخدام Present Perfect."
+    ],
+    reading:[
+      {t:"A Small Habit",p:"I have started walking every morning. It has improved my mood and energy. I suggest trying it for one week."},
+      {t:"Community Event",p:"Our community organized a clean-up day. People worked together and the park looks better now."}
+    ],
+    listening:[
+      ["Present perfect explanation","https://www.youtube.com/results?search_query=present+perfect+explanation+intermediate"],
+      ["Giving advice in English","https://www.youtube.com/results?search_query=giving+advice+should+could+english"]
+    ]
+  }
+};
+
+let LEVEL="A1";
+let currentDate=new Date();
+
+function render(){
+  const seed=seedFromDate(currentDate);
+  const rand=mulberry32(seed);
+  document.getElementById("dateStr").textContent=fmtDate(currentDate);
+  document.getElementById("levelStr").textContent=LEVEL;
+  document.getElementById("seedStr").textContent=seed;
+
+  const D=BANK[LEVEL];
+
+  const vocab = seededPick(rand, D.vocab, 10);
+  document.getElementById("vocab").innerHTML = vocab.map(([en,ar])=>`
+    <div class="row">
+      <div><b class="en">${en}</b> — ${ar}<br/><span class="muted en">Example: I use ${en} in a sentence.</span></div>
+      <div class="tag">${LEVEL}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("grammar").innerHTML = D.grammar.map(g=>"• "+g).join("<br/>");
+
+  // Quizzes: 2 MCQ + 1 open
+  const qWrap = [];
+  // MCQ 1
+  const c1 = vocab[0];
+  const opts1 = seededPick(rand, D.vocab.map(x=>x[1]), 4);
+  if(!opts1.includes(c1[1])) opts1[0]=c1[1];
+  qWrap.push(`<div class="row"><div>اختر الترجمة الصحيحة لكلمة <b class="en">${c1[0]}</b>:</div>
+    <div>${opts1.map(o=>`<label><input type="radio" name="q1" value="${o}"> ${o}</label>`).join(" ")}</div>
+    <button class="btn" onclick="checkMC('q1','${c1[1]}')">تقييم</button> <span id="q1_res"></span></div>`);
+  // MCQ 2
+  const c2 = vocab[1];
+  const opts2 = seededPick(rand, D.vocab.map(x=>x[0]), 4);
+  if(!opts2.includes(c2[0])) opts2[0]=c2[0];
+  qWrap.push(`<div class="row"><div>اختر الكلمة الإنجليزية لـ <b>${c2[1]}</b>:</div>
+    <div>${opts2.map(o=>`<label><input type="radio" name="q2" value="${o}"> <span class="en">${o}</span></label>`).join(" ")}</div>
+    <button class="btn" onclick="checkMC('q2','${c2[0]}')">تقييم</button> <span id="q2_res"></span></div>`);
+  // Open question from grammar
+  const openSol = LEVEL==='B1' ? "You should try it." : (LEVEL==='A2' ? "I went to the park yesterday." : "I am studying English.");
+  qWrap.push(`<div class="row"><div>اكتب جملة قصيرة (بالإنجليزية) تناسب القاعدة:</div>
+    <input type="text" id="open1" placeholder="اكتب هنا..." />
+    <div class="muted">نقارنها بحل نموذجي بسيط.</div>
+    <button class="btn" onclick="checkOpen('open1','${openSol.replace("'", "\\'")}')">تقييم</button> <span id="open1_res"></span></div>`);
+  document.getElementById("quiz").innerHTML = qWrap.join("");
+
+  // Speaking
+  const sp = D.speaking[ seed % D.speaking.length ];
+  document.getElementById("speaking").innerHTML = `<div class="row">${sp}</div>`;
+
+  // Reading
+  const rd = D.reading[ seed % D.reading.length ];
+  document.getElementById("reading").innerHTML = `<h3 class="en">${rd.t}</h3><p class="en">${rd.p}</p>`;
+
+  // Listening
+  const ls = seededPick(rand, D.listening, Math.min(3, D.listening.length));
+  document.getElementById("listening").innerHTML = ls.map(([t,u])=>`<a class="en" target="_blank" rel="noopener" href="${u}">${t}</a>`).join("<br/>");
+}
+
+function checkMC(name, correct){
+  const el=document.querySelector(`input[name="${name}"]:checked`);
+  const res=document.getElementById(name+"_res");
+  if(!el){res.innerHTML=' <span class="bad">اختر إجابة.</span>';return;}
+  res.innerHTML = (el.value==correct) ? ' <span class="ok">صحيح ✔</span>' : ` <span class="bad">خطأ ✖ — الصحيح: <b>${correct}</b></span>`;
+}
+function checkOpen(id, sol){
+  const val=document.getElementById(id).value.trim().toLowerCase();
+  const res=document.getElementById(id+"_res");
+  if(!val){res.innerHTML=' <span class="bad">اكتب إجابة.</span>';return;}
+  const ok = sol.toLowerCase().split(/\W+/).filter(x=>x.length>2).every(w=>val.includes(w));
+  res.innerHTML = ok ? ' <span class="ok">جيد جدًا ✔</span>' : ` <span class="bad">قارن: <span class="en">${sol}</span></span>`;
+}
+
+// Controls
+function setLevel(l){ LEVEL=l; localStorage.setItem('ep_level', l); render(); }
+function goToday(){ currentDate = new Date(); render(); }
+function goPrev(){ currentDate.setDate(currentDate.getDate()-1); render(); }
+function goNext(){ currentDate.setDate(currentDate.getDate()+1); render(); }
+
+// Boot
+(function(){
+  const saved = localStorage.getItem('ep_level');
+  if(saved) LEVEL = saved;
+  render();
+})();
+</script>
+</body>
+</html>
